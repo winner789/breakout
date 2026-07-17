@@ -1,0 +1,99 @@
+[gd_scene load_steps=10 format=3 uid="uid://jo7rivbtehxk"]
+
+[ext_resource type="Script" uid="uid://ci8ill7m4140w" path="res://Scripts/ball.gd" id="1_ij5cq"]
+[ext_resource type="Texture2D" uid="uid://d2qw8hif3a6r3" path="res://Assets/Ball2.png" id="3_376qj"]
+[ext_resource type="AudioStream" uid="uid://bkl6uddpitx50" path="res://SFX/Hit_block.wav" id="3_yk4cr"]
+[ext_resource type="AudioStream" uid="uid://de2xvrwl7gsor" path="res://SFX/Hit_player.wav" id="4_yk4cr"]
+[ext_resource type="AudioStream" uid="uid://13j545k6psmh" path="res://SFX/Lose_sound.wav" id="5_aw2wy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ij5cq"]
+radius = 151.00331
+
+[sub_resource type="Animation" id="Animation_aw2wy"]
+resource_name = "Ball_lose"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_vblhy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_31idh"]
+_data = {
+&"Ball_lose": SubResource("Animation_aw2wy"),
+&"RESET": SubResource("Animation_vblhy")
+}
+
+[node name="Ball" type="CharacterBody2D"]
+script = ExtResource("1_ij5cq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ij5cq")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_376qj")
+
+[node name="HitBlock" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_yk4cr")
+bus = &"SFX"
+
+[node name="Hit_player" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_yk4cr")
+bus = &"SFX"
+
+[node name="Lose_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_aw2wy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_31idh")
+}
+
+[connection signal="finished" from="Lose_sound" to="." method="_on_lose_sound_finished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

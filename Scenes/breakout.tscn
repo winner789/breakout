@@ -1,0 +1,598 @@
+[gd_scene load_steps=15 format=3 uid="uid://bfrex6157rhna"]
+
+[ext_resource type="PackedScene" uid="uid://dm6wp5pmywpuw" path="res://Scenes/player.tscn" id="1_e2gfw"]
+[ext_resource type="Script" uid="uid://p7hhwh3cmm2x" path="res://Scripts/breakout.gd" id="1_wya2a"]
+[ext_resource type="PackedScene" uid="uid://pefic2d0i36k" path="res://Scenes/red_block.tscn" id="2_vvkmw"]
+[ext_resource type="PackedScene" uid="uid://borhtpuf87gld" path="res://Scenes/orange_block.tscn" id="4_mo30i"]
+[ext_resource type="PackedScene" uid="uid://dmqixkw47wwyn" path="res://Scenes/green_block.tscn" id="5_cyx2b"]
+[ext_resource type="PackedScene" uid="uid://bsk3b3t0iff86" path="res://Scenes/yellow_block.tscn" id="6_mo30i"]
+[ext_resource type="FontFile" uid="uid://dw5iwgdc67n5j" path="res://Fonts/Early GameBoy.ttf" id="8_s68dx"]
+[ext_resource type="PackedScene" uid="uid://jo7rivbtehxk" path="res://Scenes/ball.tscn" id="9_s68dx"]
+[ext_resource type="AudioStream" uid="uid://t1retlb8m7jf" path="res://SFX/win_sound3.wav" id="10_s68dx"]
+[ext_resource type="PackedScene" uid="uid://cu7ofpmaed0uc" path="res://Scenes/game_manager.tscn" id="10_wya2a"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e2gfw"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_cyx2b"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s68dx"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wya2a"]
+
+[node name="Breakout" type="Node2D"]
+script = ExtResource("1_wya2a")
+
+[node name="Player" parent="." groups=["Player"] instance=ExtResource("1_e2gfw")]
+position = Vector2(546, 1031)
+scale = Vector2(7, 7)
+
+[node name="Boostballtimer" type="Timer" parent="Player"]
+
+[node name="Blocks" type="Node2D" parent="." groups=["Blocks"]]
+position = Vector2(-1, 155)
+
+[node name="Red_block" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(42, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block2" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(126, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block3" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(210, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block4" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(294, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block5" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(378, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block6" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(462, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block7" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(546, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block8" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(630, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block9" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(714, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block10" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(798, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block11" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(882, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block12" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(966, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block13" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(1050, -63)
+scale = Vector2(7, 7)
+
+[node name="Red_block14" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(42, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block15" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(126, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block16" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(210, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block17" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(294, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block18" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(378, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block19" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(462, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block20" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(546, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block21" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(630, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block22" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(714, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block23" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(798, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block24" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(882, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block25" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(966, -28)
+scale = Vector2(7, 7)
+
+[node name="Red_block26" parent="Blocks" instance=ExtResource("2_vvkmw")]
+position = Vector2(1050, -28)
+scale = Vector2(7, 7)
+
+[node name="Orange_block" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(42, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block2" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(126, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block3" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(210, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block4" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(294, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block5" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(378, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block6" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(462, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block7" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(546, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block8" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(630, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block9" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(714, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block10" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(798, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block11" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(882, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block12" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(966, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block13" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(1050, 7)
+scale = Vector2(7, 7)
+
+[node name="Orange_block14" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(1050, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block15" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(966, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block16" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(882, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block17" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(798, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block18" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(714, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block19" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(630, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block20" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(546, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block21" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(462, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block22" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(378, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block23" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(294, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block24" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(210, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block25" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(126, 42)
+scale = Vector2(7, 7)
+
+[node name="Orange_block26" parent="Blocks" instance=ExtResource("4_mo30i")]
+position = Vector2(42, 42)
+scale = Vector2(7, 7)
+
+[node name="Green_block" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(42, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block2" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(126, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block3" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(210, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block4" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(294, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block5" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(378, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block6" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(462, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block7" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(546, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block8" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(630, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block9" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(714, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block10" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(798, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block11" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(882, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block12" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(966, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block13" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(1050, 77)
+scale = Vector2(7, 7)
+
+[node name="Green_block14" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(1050, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block15" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(966, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block16" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(882, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block17" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(798, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block18" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(714, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block19" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(630, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block20" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(546, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block21" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(462, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block22" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(378, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block23" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(294, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block24" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(210, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block25" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(126, 112)
+scale = Vector2(7, 7)
+
+[node name="Green_block26" parent="Blocks" instance=ExtResource("5_cyx2b")]
+position = Vector2(42, 112)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(42, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block2" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(126, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block3" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(210, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block4" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(294, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block5" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(378, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block6" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(462, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block7" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(546, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block8" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(630, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block9" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(714, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block10" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(798, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block11" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(882, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block12" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(966, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block13" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(1050, 147)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block14" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(1050, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block15" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(966, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block16" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(882, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block17" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(798, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block18" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(714, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block19" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(630, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block20" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(546, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block21" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(462, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block22" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(378, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block23" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(294, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block24" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(210, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block25" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(126, 182)
+scale = Vector2(7, 7)
+
+[node name="Yellow_block26" parent="Blocks" instance=ExtResource("6_mo30i")]
+position = Vector2(42, 182)
+scale = Vector2(7, 7)
+
+[node name="World Bounds" type="Node2D" parent="."]
+scale = Vector2(7, 7)
+
+[node name="Left" type="StaticBody2D" parent="World Bounds" groups=["world_bounds"]]
+disable_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Bounds/Left"]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_e2gfw")
+
+[node name="Right" type="StaticBody2D" parent="World Bounds" groups=["world_bounds"]]
+position = Vector2(156, 0.1428571)
+rotation = -3.1415927
+disable_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Bounds/Right"]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_cyx2b")
+
+[node name="Up" type="StaticBody2D" parent="World Bounds" groups=["world_bounds"]]
+position = Vector2(77.57143, 0.14285707)
+rotation = 1.5707964
+disable_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Bounds/Up"]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_s68dx")
+
+[node name="Down" type="StaticBody2D" parent="World Bounds" groups=["world_bounds"]]
+position = Vector2(77.85714, 153.57143)
+rotation = -1.5707964
+disable_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Bounds/Down"]
+position = Vector2(-2, 0)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_wya2a")
+
+[node name="Ball" parent="." instance=ExtResource("9_s68dx")]
+position = Vector2(812, 757)
+scale = Vector2(0.1, 0.1)
+
+[node name="Score" type="Label" parent="."]
+unique_name_in_owner = true
+z_index = -1
+texture_filter = 1
+offset_right = 1092.0
+offset_bottom = 79.0
+theme_override_fonts/font = ExtResource("8_s68dx")
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameManager" parent="." instance=ExtResource("10_wya2a")]
+unique_name_in_owner = true
+
+[node name="Winsound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_s68dx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Losetext" type="Label" parent="CanvasLayer/Control"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_s68dx")
+theme_override_font_sizes/font_size = 27
+text = "You Lose! Press space to play again ...
+
+Press escape to return to main menu "
+horizontal_alignment = 1
+
+[node name="Wintext" type="Label" parent="CanvasLayer/Control"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_s68dx")
+theme_override_font_sizes/font_size = 27
+text = "You Win! Press space to play again ...
+
+Press escape to return to main menu "
+horizontal_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(547, -13)
+amount = 64
+lifetime = 1.5
+speed_scale = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(550, 1)
+direction = Vector2(0, 1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+color = Color(0.003921569, 0.7647059, 1, 0.4)
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(547, -13)
+amount = 64
+lifetime = 1.5
+speed_scale = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(550, 1)
+direction = Vector2(0, 1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+color = Color(1, 1, 1, 0.4)
+
+[connection signal="timeout" from="Player/Boostballtimer" to="Player" method="_on_boostballtimer_timeout"]

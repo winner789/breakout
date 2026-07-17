@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dm6wp5pmywpuw"]
+
+[ext_resource type="Script" uid="uid://bpdt7fdnwfvng" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://1dx15c8016u2" path="res://Assets/Platfrom_player.png" id="2_6t5aa"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_cvnsp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(5, 22)
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_cvnsp")
+
+[node name="Sprite2D" type="MeshInstance2D" parent="."]
+texture_filter = 1
+scale = Vector2(21.999998, 4.9999995)
+mesh = SubResource("QuadMesh_cvnsp")
+texture = ExtResource("2_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_cvnsp")

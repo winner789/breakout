@@ -1,0 +1,202 @@
+[gd_scene load_steps=5 format=3 uid="uid://p3cbnex4v48g"]
+
+[ext_resource type="Script" uid="uid://ccyckvkj07pqn" path="res://Scripts/start&difficulty_screen.gd" id="1_2j7y0"]
+[ext_resource type="FontFile" uid="uid://dhnj31bb2m5cp" path="res://Fonts/breakaway.ttf" id="1_fa4sg"]
+[ext_resource type="Texture2D" uid="uid://dg5dnsr1d5u0i" path="res://Assets/block1_red.png" id="2_dcgtw"]
+[ext_resource type="PackedScene" uid="uid://cu7ofpmaed0uc" path="res://Scenes/game_manager.tscn" id="4_byqj3"]
+
+[node name="Start&DifficultyScreen" type="Node2D"]
+script = ExtResource("1_2j7y0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.0018315018
+anchor_right = 1.0
+anchor_bottom = 1.0018315
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 154.0
+offset_bottom = -840.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.288518, 0.28851798, 0.28851798, 0.54509807)
+metadata/_edit_use_anchors_ = true
+
+[node name="DifficultyScreen" type="Control" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Difficulty" type="Label" parent="CanvasLayer/Control/DifficultyScreen"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -395.0
+offset_bottom = -282.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_fa4sg")
+theme_override_font_sizes/font_size = 100
+text = "Choose a Difficulty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/DifficultyScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -136.0
+offset_right = 108.0
+offset_bottom = 419.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Easy" type="Button" parent="CanvasLayer/Control/DifficultyScreen/VBoxContainer"]
+custom_minimum_size = Vector2(216, 107)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Easy"
+metadata/_edit_use_anchors_ = true
+
+[node name="Normal" type="Button" parent="CanvasLayer/Control/DifficultyScreen/VBoxContainer"]
+custom_minimum_size = Vector2(216, 107)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Normal"
+metadata/_edit_use_anchors_ = true
+
+[node name="Hard" type="Button" parent="CanvasLayer/Control/DifficultyScreen/VBoxContainer"]
+custom_minimum_size = Vector2(216, 107)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Hard"
+metadata/_edit_use_anchors_ = true
+
+[node name="StartScreen" type="Control" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="CanvasLayer/Control"]
+z_index = 1
+position = Vector2(1092, -110)
+amount = 24
+texture = ExtResource("2_dcgtw")
+lifetime = 9.0
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1092, 10)
+direction = Vector2(-1, 1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+linear_accel_min = 37.11
+linear_accel_max = 37.11
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_min = 8.0
+scale_amount_max = 8.0
+
+[node name="MainMenuScreen" type="Control" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Breakout" type="Label" parent="CanvasLayer/Control/MainMenuScreen"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -395.0
+offset_bottom = -282.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_fa4sg")
+theme_override_font_sizes/font_size = 100
+text = "BREAKOUT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/MainMenuScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = 88.0
+offset_right = 108.0
+offset_bottom = 366.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Play" type="Button" parent="CanvasLayer/Control/MainMenuScreen/VBoxContainer"]
+custom_minimum_size = Vector2(216, 107)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Play
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Quit" type="Button" parent="CanvasLayer/Control/MainMenuScreen/VBoxContainer"]
+custom_minimum_size = Vector2(216, 107)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Game Manager" parent="." instance=ExtResource("4_byqj3")]
+
+[connection signal="pressed" from="CanvasLayer/Control/DifficultyScreen/VBoxContainer/Easy" to="." method="_on_easy_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/DifficultyScreen/VBoxContainer/Normal" to="." method="_on_normal_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/DifficultyScreen/VBoxContainer/Hard" to="." method="_on_hard_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainMenuScreen/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainMenuScreen/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

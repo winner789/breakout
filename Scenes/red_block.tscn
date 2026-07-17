@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://pefic2d0i36k"]
+
+[ext_resource type="Texture2D" uid="uid://dg5dnsr1d5u0i" path="res://Assets/block1_red.png" id="1_25ed0"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w4j21"]
+_surfaces = [{
+"2d": true,
+"aabb": AABB(-6, -2.5, 0, 12, 5.00001, 0),
+"attribute_data": PackedByteArray(0, 0, 160, 62, 0, 0, 16, 63, 0, 0, 48, 63, 0, 0, 16, 63, 0, 0, 48, 63, 0, 0, 208, 62, 0, 0, 160, 62, 0, 0, 208, 62),
+"format": 34393296913,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 3, 0, 2, 0, 2, 0, 1, 0, 0, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 192, 192, 0, 0, 32, 64, 0, 0, 192, 64, 0, 0, 32, 64, 0, 0, 192, 64, 0, 0, 32, 192, 0, 0, 192, 192, 0, 0, 32, 192)
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_25ed0"]
+size = Vector2(12, 5)
+
+[node name="red_block" type="StaticBody2D" groups=["red_blocks"]]
+
+[node name="Sprite2D" type="MeshInstance2D" parent="."]
+texture_filter = 1
+mesh = SubResource("ArrayMesh_w4j21")
+texture = ExtResource("1_25ed0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_25ed0")
