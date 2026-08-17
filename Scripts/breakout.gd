@@ -1,11 +1,10 @@
-extends Node2D
+extends Control
 
 @onready var game_manager: Node = %GameManager
-@onready var breakout: Node2D = $"."
 @onready var score: Label = %Score
-@onready var ball: Ball = $Ball
+@onready var ball: Ball = $Control/Ball
 @onready var wintext: Label = %Wintext
-@onready var winsound: AudioStreamPlayer2D = $Winsound
+@onready var winsound: AudioStreamPlayer2D = $Control/Winsound
 
 var win_sound_played := false
 
@@ -31,7 +30,7 @@ func _ready() -> void:
 			Game_Manager.setup_hard()
 			print("Hard")
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	#Limits the speed based on difficulty
 	match Game_Manager.difficulty:
 		"Easy":
@@ -53,7 +52,7 @@ func _process(delta: float) -> void:
 				ball.velocity.y = clamp(ball.velocity.y, -1000, 1000)
 				ball.diffculty_speed_inc = 0
 	#Checks if all blocks are clear
-	if $Blocks.get_child_count() == 0:
+	if $Control/Blocks.get_child_count() == 0:
 		ball.hit_block.stop()
 		ball.game_over_ball()
 		wintext.show()

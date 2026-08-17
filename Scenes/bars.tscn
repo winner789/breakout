@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dd2emp6ox5saf"]
+
+[ext_resource type="Texture2D" uid="uid://dl88vr4m02mlv" path="res://ui/right.png" id="1_ggxhv"]
+[ext_resource type="Texture2D" uid="uid://c3i34lckvy30x" path="res://ui/left.png" id="2_2t2bk"]
+[ext_resource type="Texture2D" uid="uid://cwlv55w6t5f4l" path="res://ui/main_menu.png" id="3_2t2bk"]
+[ext_resource type="Texture2D" uid="uid://b0uf07bwrk36m" path="res://ui/reload.png" id="4_ya14k"]
+
+[node name="bars" type="Control" unique_id=1126458468]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=394763495]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 415.0
+grow_vertical = 2
+color = Color(0.0117, 0.032579977, 0.09, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=652252585]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -415.0
+grow_horizontal = 0
+grow_vertical = 2
+color = Color(0.0117, 0.032579977, 0.09, 1)
+
+[node name="move_right" type="Control" parent="." unique_id=1495562227]
+layout_mode = 1
+anchor_left = 0.84400004
+anchor_top = 0.74200004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.51989746
+offset_top = -0.3600464
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="move_right_touch_button" type="TouchScreenButton" parent="move_right" unique_id=944525420]
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_ggxhv")
+action = "move_right"
+
+[node name="move_left" type="Control" parent="." unique_id=1552759277]
+layout_mode = 1
+anchor_top = 0.731
+anchor_right = 0.202
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = -0.47998047
+offset_right = 0.15997314
+grow_vertical = 2
+
+[node name="move_left_touch_button" type="TouchScreenButton" parent="move_left" unique_id=1262748218]
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_2t2bk")
+action = "move_left"
+
+[node name="main_menu" type="Control" parent="." unique_id=1417448662]
+visible = false
+layout_mode = 1
+anchor_right = 0.125
+anchor_bottom = 0.22200002
+offset_bottom = 0.23997498
+
+[node name="main_menu_touch_button" type="TouchScreenButton" parent="main_menu" unique_id=83650327]
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("3_2t2bk")
+action = "return_to_main_menu"
+
+[node name="reload" type="Control" parent="." unique_id=1301419912]
+visible = false
+layout_mode = 1
+anchor_left = 0.89400005
+anchor_right = 1.0
+anchor_bottom = 0.223
+offset_left = 0.51989746
+offset_top = 21.0
+offset_bottom = 0.1599884
+grow_horizontal = 0
+
+[node name="reload_touch_button" type="TouchScreenButton" parent="reload" unique_id=1417238932]
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("4_ya14k")
+action = "Start"

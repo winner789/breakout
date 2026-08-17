@@ -52,6 +52,8 @@ func check_win_condition():
 		get_tree().paused = true
 		
 func game_over():
+	$/root/Breakout/bars/main_menu.visible = true
+	$/root/Breakout/bars/reload.visible = true
 	if Input.is_action_just_pressed("Start"):
 		get_tree().reload_current_scene()
 	elif Input.is_action_just_pressed("return_to_main_menu"):

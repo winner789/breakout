@@ -25,10 +25,10 @@ Game_Manager="*res://Scripts/game_manager.gd"
 
 [display]
 
-window/size/viewport_width=1092
-window/size/viewport_height=1092
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
 window/size/resizable=false
-window/size/borderless=true
 window/stretch/mode="viewport"
 
 [global_group]
@@ -68,6 +68,7 @@ return_to_main_menu={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.014434725, 0.047352165, 0.12983552, 1)
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
